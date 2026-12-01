@@ -126,6 +126,10 @@ body {
     border: var(--stroke-thin) solid var(--color-border-strong);
     border-radius: var(--radius-xs);
     transition: border-color 150ms var(--ease-out-soft);
+    /* Tailwind preflight sets `appearance: button`. Safari then ignores
+     * `cursor` and keeps the arrow. `none` lets the hand show. */
+    appearance: none;
+    cursor: pointer;
   }
   .cta-ghost:hover {
     border-color: var(--color-accent);
@@ -201,6 +205,8 @@ body {
     border: var(--stroke-thin) solid transparent;
     border-radius: var(--radius-xs);
     transition: background-color 150ms var(--ease-out-soft);
+    appearance: none;
+    cursor: pointer;
   }
   .cta-primary:hover {
     background: var(--color-accent-hover);
@@ -764,6 +770,7 @@ body {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  appearance: none;
   transition: border-color 150ms var(--ease-out-soft);
 }
 .competency-title {
@@ -812,6 +819,7 @@ body {
   border: 0;
   border-radius: 0;
   background: rgba(10, 10, 10, 0.72);
+  appearance: none;
   cursor: pointer;
 }
 .dialog-panel {
@@ -840,8 +848,10 @@ body {
   min-width: 44px;
   min-height: 44px;
   flex-shrink: 0;
-  /* A <button> keeps the arrow cursor. This control should read as clickable,
-   * the same as the footer link. */
+  /* Same Safari lock as .cta-ghost: native button appearance keeps the arrow
+   * even when cursor is pointer. Repeated here so the close control wins
+   * even if the variant class is absent. */
+  appearance: none;
   cursor: pointer;
 }
 .dialog-panel-body {

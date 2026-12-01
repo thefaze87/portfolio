@@ -1202,8 +1202,8 @@ export default async function StyleguidePage({ searchParams }: StyleguidePagePro
             (page h1), EXP.01 competencies (each cell opens a dialog), EXP.02 progression, EXP.03
             career-as-case-studies, EXP.04 credentials, ARCH.02 architecture principles, WORK.01
             selected work, and EXP.06 links. The dialog is a full-height sheet on a phone and a
-            centered panel from 768px up: focus moves in, Escape and Close return it, and the
-            background is inert. Career content comes from{' '}
+            centered panel from 768px up. Focus moves in, Escape and the close icon return it,
+            and the background is inert. Career content comes from{' '}
             <code>content/experience/career.json</code>; Selected Work from{' '}
             <code>content/experience/work.json</code>.
           </p>

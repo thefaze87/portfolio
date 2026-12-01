@@ -801,7 +801,10 @@ body {
 
 /* ============================================================================
  * Dialog — mobile sheet, desktop centered panel. No shadow.
- * Entrance is omitted under prefers-reduced-motion.
+ *
+ * Motion is entrance and exit, and only when motion is allowed. Fill mode
+ * is `backwards` on the way in so a transform does not stay on the panel
+ * and shift hit testing. The exit holds its end state until unmount.
  * ========================================================================== */
 .dialog-root {
   position: fixed;
@@ -835,24 +838,33 @@ body {
   outline: none;
 }
 .dialog-panel-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: max(var(--space-5), env(safe-area-inset-top)) var(--space-5) var(--space-4);
+  position: relative;
+  flex-shrink: 0;
+  padding: max(var(--space-5), env(safe-area-inset-top))
+    calc(44px + var(--space-5) + var(--space-4)) var(--space-5) var(--space-5);
   border-bottom: var(--stroke-hairline) solid var(--color-border);
+  background: var(--color-surface);
+}
+.dialog-panel-heading {
+  min-width: 0;
 }
 .dialog-close {
-  position: relative;
+  position: absolute;
   z-index: 1;
+  top: max(var(--space-5), env(safe-area-inset-top));
+  right: max(var(--space-4), env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
   min-width: 44px;
   min-height: 44px;
-  flex-shrink: 0;
-  /* Same Safari lock as .cta-ghost: native button appearance keeps the arrow
-   * even when cursor is pointer. Repeated here so the close control wins
-   * even if the variant class is absent. */
+  padding: 0;
+  color: var(--color-text-muted);
+  /* Native button appearance keeps the arrow cursor in Safari. */
   appearance: none;
   cursor: pointer;
+}
+.dialog-close:hover {
+  color: var(--color-text);
 }
 .dialog-panel-body {
   flex: 1;
@@ -860,36 +872,74 @@ body {
   padding: var(--space-6) var(--space-5);
   overscroll-behavior: contain;
 }
+.dialog-record {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: var(--stroke-hairline) solid var(--color-border);
+}
 .dialog-panel-footer {
-  position: sticky;
-  bottom: 0;
-  padding: var(--space-4) var(--space-5) max(var(--space-4), env(safe-area-inset-bottom));
+  flex-shrink: 0;
+  padding: var(--space-4) var(--space-5) max(var(--space-5), env(safe-area-inset-bottom));
   border-top: var(--stroke-hairline) solid var(--color-border);
   background: var(--color-surface);
 }
 @media (min-width: 768px) {
   .dialog-root {
     align-items: center;
-    padding: var(--space-6);
+    padding: var(--space-8);
   }
   .dialog-panel {
     height: auto;
-    max-width: 40rem;
-    max-height: min(40rem, calc(100dvh - var(--space-8)));
-    border: var(--stroke-thin) solid var(--color-border);
+    width: min(40rem, 100%);
+    max-height: calc(100dvh - var(--space-10));
+    border: var(--stroke-thin) solid var(--color-border-strong);
     border-radius: var(--radius-sm);
+  }
+  .dialog-panel-header,
+  .dialog-panel-body,
+  .dialog-panel-footer {
+    padding-inline: var(--space-7);
+  }
+  .dialog-panel-header {
+    padding-right: calc(44px + var(--space-7) + var(--space-4));
+  }
+  .dialog-close {
+    top: var(--space-5);
+    right: var(--space-5);
+  }
+  .dialog-panel-body {
+    padding-block: var(--space-6);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .dialog-panel {
-    animation: dialog-in 180ms var(--ease-out-soft) backwards;
+  .dialog-backdrop {
+    animation: dialog-fade 200ms var(--ease-out-soft) backwards;
   }
-  @keyframes dialog-in {
+  .dialog-panel {
+    animation: dialog-rise 280ms var(--ease-out-soft) backwards;
+  }
+  .dialog-root[data-state='closing'] .dialog-backdrop {
+    animation: dialog-fade 180ms var(--ease-out-soft) reverse forwards;
+  }
+  .dialog-root[data-state='closing'] .dialog-panel {
+    animation: dialog-rise 200ms var(--ease-out-soft) reverse forwards;
+  }
+  @keyframes dialog-fade {
     from {
       opacity: 0;
     }
     to {
       opacity: 1;
+    }
+  }
+  @keyframes dialog-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-3));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 
@@ -901,6 +951,24 @@ body {
   @keyframes hero-rise {
     from {
       transform: translateY(var(--space-6));
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .dialog-panel {
+    animation-name: dialog-sheet;
+    animation-duration: 340ms;
+  }
+  .dialog-root[data-state='closing'] .dialog-panel {
+    animation-name: dialog-sheet;
+    animation-duration: 240ms;
+  }
+  @keyframes dialog-sheet {
+    from {
+      transform: translateY(100%);
     }
     to {
       transform: translateY(0);

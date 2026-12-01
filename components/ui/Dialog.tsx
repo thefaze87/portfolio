@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/Button';
 
@@ -13,9 +13,10 @@ import { Button } from '@/components/ui/Button';
  *     whatever opened it.
  *   - Escape and the backdrop close. The background is `inert` and body
  *     scroll is locked.
- *   - Mobile is a full-height sheet. Desktop is a centered panel, max 40rem,
- *     hairline border, no shadow.
- *   - Entrance motion is gated on prefers-reduced-motion in CSS.
+ *   - Close is an icon button, 44px, labelled for assistive tech.
+ *   - Mobile is a full-height sheet that slides up. Desktop is a centered
+ *     panel, max 40rem, hairline border, no shadow, rising a few pixels.
+ *   - Exit plays before unmount. Reduced motion skips both.
  *
  * Rendered through a portal on document.body so a transformed ancestor
  * cannot trap the fixed layer, and so inert on main/header/footer does not
@@ -43,13 +44,35 @@ export function Dialog({ open, onClose, titleId, kicker, title, children, footer
   const labelId = titleId ?? reactId;
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
+  const [present, setPresent] = useState(open);
+  const [trackedOpen, setTrackedOpen] = useState(open);
+
+  // Keep the panel mounted for the exit. Adjusting here, rather than in an
+  // effect, is the render-time response to `open` changing.
+  if (open !== trackedOpen) {
+    setTrackedOpen(open);
+    if (open) setPresent(true);
+    else if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setPresent(false);
+    }
+  }
 
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
 
+  // Fallback unmount when the exit animation does not report animationend.
   useEffect(() => {
-    if (!open) return;
+    if (open || !present) return;
+    const id = window.setTimeout(() => setPresent(false), 450);
+    return () => window.clearTimeout(id);
+  }, [open, present]);
+
+  useEffect(() => {
+    if (!present) return;
 
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const body = document.body;
@@ -57,7 +80,7 @@ export function Dialog({ open, onClose, titleId, kicker, title, children, footer
     body.style.overflow = 'hidden';
 
     // Page chrome only. The dialog has its own <header> and <footer>; a
-    // blanket query marks the Close control and the footer action inert,
+    // blanket query marks the close control and the footer action inert,
     // so the visible button no longer receives the click.
     const background = Array.from(
       document.querySelectorAll('body > header, body > main, body > footer'),
@@ -105,12 +128,12 @@ export function Dialog({ open, onClose, titleId, kicker, title, children, footer
       background.forEach((el) => el.removeAttribute('inert'));
       previouslyFocused?.focus();
     };
-  }, [open]);
+  }, [present]);
 
-  if (!open || typeof document === 'undefined') return null;
+  if (!present || typeof document === 'undefined') return null;
 
   return createPortal(
-    <div className="dialog-root">
+    <div className="dialog-root" data-state={open ? 'open' : 'closing'}>
       <button
         type="button"
         className="dialog-backdrop"
@@ -125,9 +148,13 @@ export function Dialog({ open, onClose, titleId, kicker, title, children, footer
         aria-modal="true"
         aria-labelledby={labelId}
         tabIndex={-1}
+        onAnimationEnd={(event) => {
+          if (event.target !== event.currentTarget || open) return;
+          setPresent(false);
+        }}
       >
         <header className="dialog-panel-header">
-          <div style={{ minWidth: 0 }}>
+          <div className="dialog-panel-heading">
             {kicker && (
               <span
                 className="type-mono-label nums-tabular"
@@ -149,9 +176,17 @@ export function Dialog({ open, onClose, titleId, kicker, title, children, footer
             variant="ghost"
             size="sm"
             className="dialog-close"
+            aria-label="Close"
             onClick={onClose}
           >
-            Close
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path
+                d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
+            </svg>
           </Button>
         </header>
 

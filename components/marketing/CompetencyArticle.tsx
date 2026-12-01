@@ -15,12 +15,12 @@ export interface Competency {
 
 export function CompetencyArticle({ item }: { item: Competency }) {
   return (
-    <div className="flex flex-col" style={{ gap: 'var(--space-6)' }}>
+    <div className="flex flex-col">
       <p className="type-body-lg" style={{ color: 'var(--color-text)', margin: 0 }}>
         {item.summary}
       </p>
 
-      <div>
+      <div className="dialog-record">
         <span className="type-mono-label" style={{ color: 'var(--color-text-muted)' }}>
           In an engagement
         </span>
@@ -32,7 +32,7 @@ export function CompetencyArticle({ item }: { item: Competency }) {
         </p>
       </div>
 
-      <div>
+      <div className="dialog-record">
         <span className="type-mono-label" style={{ color: 'var(--color-text-muted)' }}>
           On the record
         </span>

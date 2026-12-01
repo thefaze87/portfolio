@@ -56,7 +56,12 @@ export function Dialog({ open, onClose, titleId, kicker, title, children, footer
     const prevOverflow = body.style.overflow;
     body.style.overflow = 'hidden';
 
-    const background = Array.from(document.querySelectorAll('header, main, footer'));
+    // Page chrome only. The dialog has its own <header> and <footer>; a
+    // blanket query marks the Close control and the footer action inert,
+    // so the visible button no longer receives the click.
+    const background = Array.from(
+      document.querySelectorAll('body > header, body > main, body > footer'),
+    );
     background.forEach((el) => el.setAttribute('inert', ''));
 
     const panel = panelRef.current;
@@ -66,7 +71,7 @@ export function Dialog({ open, onClose, titleId, kicker, title, children, footer
       const root = panelRef.current;
       if (!root) return [];
       return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-        (el) => el.tabIndex !== -1 && !el.hasAttribute('disabled'),
+        (el) => el.tabIndex !== -1 && !el.hasAttribute('disabled') && !el.closest('[inert]'),
       );
     }
 

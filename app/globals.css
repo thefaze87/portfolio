@@ -535,22 +535,25 @@ body {
 @media (min-width: 1024px) {
   .exp-hero {
     display: grid;
-    /* Portrait column: clamp(500, 55%, 800). 55% is the sweet spot — the
-     * content column gets ~480px (1440 viewport), enough for the
-     * type-display-lg headline to read in 3-4 lines instead of the
-     * 5-6 single-word lines that a 65% photo column forced. The portrait
-     * is a touch smaller than the prior 65% setting, but balance reads
-     * better than a marginally bigger figure beside choppy text.
-     * Row: minmax(460, auto) — close to the contained image's natural
-     * height at this column width, minimizing the letterbox above. */
-    grid-template-columns: minmax(0, 1fr) clamp(500px, 55%, 800px);
+    /* Copy is the wider column so the headline wraps in three or four
+     * lines and finishes above the rule. A 55% portrait left 64px type
+     * inside ~480px, and the last line sat on the section rule. */
+    grid-template-columns: minmax(0, 1.2fr) clamp(440px, 42%, 620px);
     grid-template-rows: minmax(460px, auto);
-    column-gap: var(--space-5);
+    column-gap: var(--space-7);
     padding-top: var(--space-10);
     padding-bottom: 0;
   }
   .exp-hero-content {
     align-self: start;
+    /* Floor under the copy. The shorter block also leaves air of its own
+     * when the portrait is taller than the text. */
+    padding-bottom: var(--space-9);
+  }
+  .exp-hero-title {
+    font-size: var(--text-display-md);
+    line-height: var(--text-display-md--line-height);
+    letter-spacing: -0.015em;
   }
   .exp-hero-portrait {
     margin: 0;
@@ -761,6 +764,7 @@ body {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: border-color 150ms var(--ease-out-soft);
 }
 .competency-title {
   min-height: 2.6em;
@@ -771,6 +775,10 @@ body {
 .competency-trigger:hover .competency-read,
 .competency-trigger:focus-visible .competency-read {
   color: var(--color-accent);
+}
+.competency-trigger:hover,
+.competency-trigger:focus-visible {
+  border-top-color: var(--color-border-strong);
 }
 @media (min-width: 1024px) {
   .competency-title {
@@ -827,6 +835,8 @@ body {
   border-bottom: var(--stroke-hairline) solid var(--color-border);
 }
 .dialog-close {
+  position: relative;
+  z-index: 1;
   min-width: 44px;
   min-height: 44px;
   flex-shrink: 0;
@@ -859,16 +869,28 @@ body {
 }
 @media (prefers-reduced-motion: no-preference) {
   .dialog-panel {
-    animation: dialog-in 200ms var(--ease-out-soft);
+    animation: dialog-in 180ms var(--ease-out-soft) backwards;
   }
   @keyframes dialog-in {
     from {
       opacity: 0;
-      transform: translateY(12px);
     }
     to {
       opacity: 1;
-      transform: none;
+    }
+  }
+
+  /* The hero copy settles. Opacity stays at 1 so the headline remains the
+   * LCP paint; only position moves, and transform does not shift layout. */
+  .exp-hero-content {
+    animation: hero-rise 900ms var(--ease-out-soft) backwards;
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(var(--space-6));
+    }
+    to {
+      transform: translateY(0);
     }
   }
 }
@@ -876,31 +898,21 @@ body {
 /* ============================================================================
  * Scroll-in reveal.
  *
- * View-timeline only, and only when motion is allowed. Browsers without
- * animation-timeline leave the element at its authored opacity, so content
- * is never hidden. The hero and other first sections do not carry .reveal.
+ * Armed by RevealObserver once a band is below the fold. Browsers without
+ * that script, and anyone who prefers reduced motion, see the content
+ * immediately — nothing starts at opacity 0 in the stylesheet itself.
+ * The hero and other first sections do not carry .reveal.
  * ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    @keyframes reveal-in {
-      from {
-        opacity: 0;
-        transform: translateY(var(--space-2));
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-    .reveal {
-      animation-name: reveal-in;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      /* Finish while the section is still entering. A taller range keeps
-       * the type half-faded after the heading is already on screen. */
-      animation-range: entry 0% entry 12%;
-    }
+  .reveal.reveal-arm {
+    opacity: 0;
+    transform: translateY(var(--space-5));
+    transition:
+      opacity 700ms var(--ease-out-soft),
+      transform 700ms var(--ease-out-soft);
+  }
+  .reveal.reveal-arm.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

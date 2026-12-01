@@ -840,6 +840,9 @@ body {
   min-width: 44px;
   min-height: 44px;
   flex-shrink: 0;
+  /* A <button> keeps the arrow cursor. This control should read as clickable,
+   * the same as the footer link. */
+  cursor: pointer;
 }
 .dialog-panel-body {
   flex: 1;

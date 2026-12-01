@@ -5,6 +5,7 @@ import { SectionHeader } from '@/components/layout/SectionHeader';
 import { SectionLabel } from '@/components/brand/SectionLabel';
 import { StatusChip } from '@/components/products/StatusChip';
 import { Button } from '@/components/ui/Button';
+import { TalkPrompt } from '@/components/marketing/TalkPrompt';
 import { Card } from '@/components/ui/Card';
 import { buildMetadata, absoluteUrl } from '@/lib/seo';
 import { ORGANIZATION_ID, collectionPageSchema, jsonLd } from '@/lib/schema';
@@ -14,7 +15,7 @@ import { PRODUCT_STATUSES, type Product } from '@/lib/content-schemas';
 export const metadata: Metadata = buildMetadata({
   title: 'Products',
   description:
-    'Ventures I own and am building — Helixon, TrustLaunch, Opsly, and Clue Finder Tours. Commerce, reputation intelligence, and business automation.',
+    'Ventures I own and am building — Helixon, ThruWatch, TrustLaunch, Opsly, and Clue Finder Tours. Commerce, lead-path monitoring, reputation, and automation.',
   path: '/products',
 });
 
@@ -216,8 +217,8 @@ export default function ProductsPage() {
             <>
               <p className="type-body-lg" style={{ color: 'var(--color-text)' }}>
                 Ventures built end to end — commerce, reputation intelligence, business automation,
-                and location-based experiences. Each is a real business rather than a portfolio
-                exercise, which is why the status on each one is stated plainly.
+                lead-path monitoring, and location-based experiences. Each is a real business rather
+                than a portfolio exercise, which is why the status on each one is stated plainly.
               </p>
               <p
                 className="type-body-lg"
@@ -254,6 +255,9 @@ export default function ProductsPage() {
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
+        <div style={{ marginTop: 'var(--space-7)' }}>
+          <TalkPrompt>If you are building something with the same shape, </TalkPrompt>
         </div>
       </Section>
 

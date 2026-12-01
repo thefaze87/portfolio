@@ -29,7 +29,7 @@ const RECOMMENDATIONS: readonly { quote: string; name: string; title: string }[]
 
 export function ExperienceRecommendations() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{

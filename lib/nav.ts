@@ -140,13 +140,15 @@ const PLATFORMS_TARGET: readonly Platform[] = [
 export const PLATFORMS: readonly Platform[] = PLATFORMS_TARGET.filter((p) => p.active);
 
 /**
- * Legal routes. Kept out of PRIMARY_NAV and FOOTER_NAV_LINKS on purpose —
+ * Fine-print routes. Kept out of PRIMARY_NAV and FOOTER_NAV_LINKS on purpose —
  * these belong in the footer's fine-print row, visually subordinate to
- * navigation, not competing with it.
+ * navigation, not competing with it. The human sitemap sits here so a person
+ * and a crawler can both find every public URL.
  */
 export const LEGAL_NAV_LINKS: readonly NavLink[] = [
   { href: '/privacy', label: 'Privacy', published: true },
   { href: '/terms', label: 'Terms', published: true },
+  { href: '/sitemap', label: 'Sitemap', published: true },
 ].filter((link) => link.published);
 
 /** LinkedIn, resolved once — several sections link to it directly. */

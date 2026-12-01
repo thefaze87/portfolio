@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/nav';
 import { getAllProjects, getAllEssays, getProducts } from '@/lib/mdx';
+import { CONSULTING_PAGES } from '@/lib/service-area';
 
 /**
  * Sitemap.
@@ -25,6 +26,12 @@ const STATIC_ROUTES: readonly Entry[] = [
   { path: '/projects', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/products', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/consulting', changeFrequency: 'monthly', priority: 0.9 },
+  ...CONSULTING_PAGES.map((page) => ({
+    path: page.href,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  })),
+  { path: '/sitemap', changeFrequency: 'monthly' as const, priority: 0.3 },
   { path: '/writing', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/experience', changeFrequency: 'monthly', priority: 0.7 },

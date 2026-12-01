@@ -4,7 +4,7 @@ import { LINKEDIN_HREF, RESUME } from '@/lib/nav';
 import { OPPORTUNITY_INQUIRY } from '@/lib/email';
 
 /**
- * ExperienceLinks — EXP.05. The page's closing editorial callout.
+ * ExperienceLinks — EXP.06. The page's closing editorial callout.
  *
  * Deliberately NOT a CTA bar. This sits at the end of a long career record, so
  * the reader arriving here has already decided they're interested; the job is
@@ -67,7 +67,7 @@ const LINKS: ClosingLink[] = [
 
 export function ExperienceLinks() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{
@@ -77,7 +77,7 @@ export function ExperienceLinks() {
           borderTop: 'var(--stroke-hairline) solid var(--color-border)',
         }}
       >
-        <SectionLabel>EXP.05</SectionLabel>
+        <SectionLabel>EXP.06</SectionLabel>
 
         <h2 className="type-display-md" style={{ marginTop: 'var(--space-5)', maxWidth: '22ch' }}>
           Looking for the complete picture?

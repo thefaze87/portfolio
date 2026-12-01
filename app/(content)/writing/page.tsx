@@ -4,6 +4,7 @@ import { Section } from '@/components/layout/Section';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { SectionLabel } from '@/components/brand/SectionLabel';
 import { Button } from '@/components/ui/Button';
+import { TalkPrompt } from '@/components/marketing/TalkPrompt';
 import { SubstackPosts } from '@/components/content/SubstackPosts';
 import { buildMetadata, absoluteUrl } from '@/lib/seo';
 import { blogSchema, collectionPageSchema, jsonLd, newsletterSchema } from '@/lib/schema';
@@ -150,6 +151,9 @@ export default async function WritingPage() {
           lead="Recent posts from the newsletter. Each one opens on Substack, where it is published."
         />
         <SubstackPosts posts={posts} />
+        <div style={{ marginTop: 'var(--space-7)' }}>
+          <TalkPrompt>If a piece here describes a system you are responsible for, </TalkPrompt>
+        </div>
       </Section>
 
       {/* WRITING.02 — essays written for this site. Canonical here. */}

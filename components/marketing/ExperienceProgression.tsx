@@ -4,7 +4,7 @@ import { SectionHeader } from '@/components/layout/SectionHeader';
 import timelineData from '@/content/experience/timeline.json';
 
 /**
- * ExperienceProgression — EXP.01. The career as a visual arc rather than a list.
+ * ExperienceProgression — EXP.02. The career as a visual arc rather than a list.
  *
  * The point of this section is not "here are the jobs" — ExperienceCareer below
  * already does that in depth. The point is the *shape* of the twenty years:
@@ -66,7 +66,7 @@ const STAGES = [
     id: 'architecture',
     label: 'Architecture',
     caption: 'Integration, platform, and AI strategy across teams',
-    orgs: ['Roghnu', 'Life Surge'],
+    orgs: ['Roghnu', 'Oxlos, Inc. (Life Surge)'],
   },
 ] as const;
 
@@ -96,7 +96,7 @@ export function ExperienceProgression() {
     <Section labelledBy="experience-progression">
       <SectionHeader
         id="experience-progression"
-        label="EXP.01"
+        label="EXP.02"
         title="Twenty years, in four movements."
         titleMaxCh={22}
         leadMaxCh={64}

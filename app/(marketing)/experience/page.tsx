@@ -17,7 +17,7 @@ import careerData from '@/content/experience/career.json';
 export const metadata: Metadata = buildMetadata({
   title: 'Experience',
   description:
-    '20+ years designing software, systems, and digital products — from developer to solutions architect across healthcare, retail, media, and enterprise platforms.',
+    '20+ years designing software, systems, and digital products. Solutions architect at Oxlos, Inc. in Palmetto, Florida, across healthcare, retail, media, and enterprise platforms.',
   path: '/experience',
 });
 
@@ -31,8 +31,8 @@ export const metadata: Metadata = buildMetadata({
  * on purpose. This page is the credibility that makes /projects read as the
  * output of two decades rather than as side projects.
  *
- * Composition: hero positioning → competency strip → the progression arc
- * (EXP.01, the visual trajectory) → the career as case studies (EXP.02, the
+ * Composition: hero positioning → competencies (EXP.01) → the progression arc
+ * (EXP.02, the visual trajectory) → the career as case studies (EXP.03, the
  * depth) → principles → a bridge to /projects → closing CTA.
  *
  * EXP.00 owns the page's only <h1>; every section below is an h2.
@@ -47,7 +47,7 @@ export const metadata: Metadata = buildMetadata({
  * content/experience/work.json survive only as styleguide specimens — delete
  * both once you're satisfied nothing else wants them.
  *
- * Server Component (no client islands).
+ * Server Component. The competency dialog is the only client island.
  */
 const { roles: CAREER, parallel: PARALLEL } = careerData as {
   roles: { org: string; role: string; dates: string }[];
@@ -98,7 +98,7 @@ export default function ExperiencePage() {
       <Section labelledBy="experience-to-projects">
         <SectionHeader
           id="experience-to-projects"
-          label="EXP.04"
+          label="EXP.05"
           title="The other half of the record."
           titleMaxCh={22}
           leadMaxCh={60}

@@ -1,0 +1,48 @@
+---
+title: Uptime does not guarantee leads
+excerpt: ThruWatch watches the path from a form to a lead a business actually receives. Private beta. Not a finished commercial product.
+publishedAt: 2026-11-02
+draft: false
+tags: [monitoring, agencies, leads]
+---
+
+<Callout type="note" label="Status">
+  ThruWatch is in private beta. The checks below are what the beta covers. This page does not
+  describe a finished commercial product, and it does not describe a pricing plan.
+</Callout>
+
+A website can be up while its leads are going nowhere.
+
+The contact form loads. A plugin update breaks the submit. A reCAPTCHA key expires. The notification email starts landing in spam. The site looks fine, and the phone stops ringing. The client usually notices before the agency does. Uptime monitoring never sees it, because the server answered.
+
+## The problem
+
+Traditional uptime tells you whether a host responded. Lead generation fails in the steps after that, and those steps are spread across a form plugin, a mail provider, an analytics tag, and a certificate nobody is watching.
+
+An agency running five client sites, or fifty, finds out from the client. By then the leads are already gone.
+
+## What the beta watches
+
+ThruWatch checks the path a lead actually takes.
+
+**The form.** Is it on the page, and does a test submission go through? WordPress, Webflow, HubSpot forms, Squarespace, Wix, and custom forms are the surfaces the beta is built for.
+
+**The notification.** Did the business's email actually arrive, or did it stop at a spam folder or a dead inbox?
+
+**The conversion tags.** Did GA4, Tag Manager, Meta, and Google Ads fire on the thank-you step?
+
+**The certificate and the domain.** SSL, domain expiry, and SPF, DKIM, and DMARC for the sending domain.
+
+**The evidence.** When something breaks, a screenshot, the timings, and the exact step that failed — so the conversation with the client starts from a fact.
+
+## What this is not
+
+It is not an uptime monitor with a new name. A green check on the homepage is the failure mode ThruWatch exists to ignore.
+
+It is not a general observability suite, and it is not an agency operating system. The beta is the lead path. Anything past that is later, and this page will say so when it exists.
+
+The beta is open for agencies and lead-generation teams. The product site is [thruwatch.com](https://thruwatch.com).
+
+## Why it sits with the other products
+
+The same rule as the rest of what I own: name the failure precisely, then build the smallest system that makes that failure visible. A form that does not arrive is a systems problem. Treating it as "the site is up" is how the leads disappear.

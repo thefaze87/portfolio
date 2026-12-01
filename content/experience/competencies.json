@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "title": "20+ Years Experience",
+      "summary": "Two decades of building software, from the person writing the interface to the person deciding what the system should be. The path runs through creative direction, regulated healthcare, high-volume retail, SaaS, and enterprise architecture.",
+      "engagement": "I take work where the hard part is judgment across industries, not familiarity with one stack. The useful question is which decision will be expensive to reverse, and I have watched the same ones fail in a hospital, a retailer, and a platform company.",
+      "proof": "A 12,000-page migration at Johns Hopkins All Children's Hospital in six weeks. Product launches at Scorpion cut from three months to three weeks. The current role is solution architecture at Oxlos, Inc. (Life Surge)."
+    },
+    {
+      "title": "Enterprise Systems",
+      "summary": "Systems that already have an owner, a backlog, and a business running on them. The work is boundaries, contracts, and the integrations those systems were never designed to have.",
+      "engagement": "An engagement starts by naming which system owns which fact. From there I design the contracts between ERP, billing, identity, operations, and the tools a team already refuses to turn off.",
+      "proof": "At Oxlos I architected BridgePoint, an enterprise CRM integrating ERP, billing, payments, RBAC, Microsoft Entra ID, customer management, event operations, and LMS provisioning."
+    },
+    {
+      "title": "Frontend Leadership",
+      "summary": "Frontend architecture as an organizational agreement: React, Vue, and TypeScript on the web, React Native on iOS and Android, and a design system when more than one team has to ship the same product.",
+      "engagement": "I lead the frontend when the cost of every team inventing its own UI is already visible. That includes the architecture, the standards, and the parts of the product a design system is supposed to make boring.",
+      "proof": "Data-driven platforms at Oxlos automated event and landing-page updates and cut manual effort by up to 70% across departments. At Scorpion, an enterprise design system reduced frontend development time by 30–40%."
+    },
+    {
+      "title": "AI-Augmented Engineering",
+      "summary": "AI belongs at a decision point where it removes work, and nowhere it adds a system nobody asked to operate. The practice is choosing those points, then building the workflow around them.",
+      "engagement": "I will tell you where a model creates leverage and where it is a distraction: evaluation criteria, build versus buy, and a sequence that compounds. Automating a process nobody has examined produces bad output faster.",
+      "proof": "The advisory practice and the products I own use the same rule. At Oxlos the AI work is strategy across the platforms, not a feature added because the roadmap had a gap."
+    },
+    {
+      "title": "Platform Architecture",
+      "summary": "The shape of a platform: API contracts, event boundaries, and a path off the system you have that does not stop the business while you leave it.",
+      "engagement": "Modernization work is sequenced. I define the contracts first, then the slice that can move, then the migrations that are safe to defer. Legacy .NET, a CMS, and a pile of manual publishing are the usual starting point.",
+      "proof": "At Oxlos I defined API contracts and frontend architecture to modernize legacy .NET applications, and replaced manual WordPress workflows with reusable APIs and automation."
+    },
+    {
+      "title": "Business Outcomes",
+      "summary": "Architecture is justified by a change someone can measure: cycle time, cost, compliance, or the amount of work that no longer has to be done by hand.",
+      "engagement": "I scope an engagement to the outcome, not to a stack. If the number does not move, the architecture was a diagram. The recommendation says what to do, what it costs to defer, and what I would revisit if I were wrong.",
+      "proof": "At Oxlos, WCAG 2.2 scores moved from 60% to 94–100%, the backlog dropped by 50%, and release efficiency improved by 50%. The 70% reduction in manual publishing is the same kind of result."
+    }
+  ]
+}

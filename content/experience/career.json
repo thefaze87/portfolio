@@ -1,18 +1,36 @@
 {
   "roles": [
     {
-      "org": "Life Surge",
-      "role": "Solutions Architect",
+      "org": "Oxlos, Inc. (Life Surge)",
+      "role": "Solutions Architect and Sr. Full Stack Engineer",
       "dates": "Oct 2025–Present",
-      "summary": "Own enterprise architecture and platform modernization across event, education, CRM, e-commerce, and internal business systems — partnering with executive stakeholders to translate business strategy into scalable technical delivery.",
+      "location": "Palmetto, Florida · On-site",
+      "summary": "I lead solution architecture and hands-on engineering across enterprise applications, APIs, integrations, accessibility, and the business systems that support multiple units. The job is to bridge technology, product, and business strategy — scalable systems, lower cost, and operations that take less effort to run.",
       "outcomes": [
-        "Architected BridgePoint, an enterprise CRM unifying ERP, billing, payments, RBAC, Microsoft Entra ID, event operations, and LMS provisioning across previously disconnected systems",
-        "Set technical direction for a team of 5–7 engineers, establishing platform standards, system design decisions, and architecture review practices",
-        "Drove architecture initiatives spanning 6+ business units — Product, Revenue, Marketing, Education, Collections, and Engineering",
-        "Built and now lead an enterprise WCAG 2.2 governance platform automating accessibility audits, executive reporting, and compliance tracking",
-        "Defined enterprise API contracts and led modernization of student and assessment platforms onto React and Vue over legacy .NET systems"
+        "Architected BridgePoint, an enterprise CRM integrating ERP, billing, payments, RBAC, Microsoft Entra ID, customer management, event operations, and LMS provisioning, with .NET, EF Core, Blazor, Go, and API development",
+        "Led frontend architecture in React, Vue, and TypeScript, including React Native for iOS and Android. Data-driven platforms automated event and landing-page updates, reducing manual effort by up to 70% across departments",
+        "Led WCAG 2.2 accessibility work, moving website compliance from 60% to 94–100%, delivered ahead of schedule and under budget. Architected an enterprise governance platform for automated audits, remediation tracking, and reporting",
+        "Defined API contracts and frontend architecture to modernize legacy .NET applications, and replaced manual WordPress workflows with reusable APIs and event-driven content",
+        "Led UX improvements across internal applications, removing redundant functionality and shortening the paths people actually use",
+        "Introduced Scrum, sprint planning, and Agile delivery, reducing the backlog by 50% and improving release efficiency by 50%",
+        "Partner with Product, Revenue, Marketing, Education, and Engineering to turn business needs into systems that can scale"
       ],
-      "tech": [".NET", "React", "Vue", "APIs", "Azure", "Microsoft Entra ID", "System Design"]
+      "tech": [
+        "Solution Architecture",
+        "React",
+        "Vue",
+        "TypeScript",
+        ".NET",
+        "EF Core",
+        "Blazor",
+        "Go",
+        "REST APIs",
+        "React Native",
+        "Azure",
+        "Microsoft Fabric",
+        "Power BI",
+        "WCAG 2.2"
+      ]
     },
     {
       "org": "Roghnu",

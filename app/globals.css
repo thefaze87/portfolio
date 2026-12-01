@@ -524,7 +524,7 @@ body {
   padding-bottom: 0;
 }
 .exp-hero-content {
-  max-width: 640px;
+  min-width: 0;
 }
 .exp-hero-portrait {
   margin-top: var(--space-5);
@@ -697,14 +697,14 @@ body {
     right: var(--space-5);
     margin: 0;
   }
-  /* Photo wrapper bottom-aligned at the hero with a small 16px buffer
-   * (bottom: var(--space-4)) so the figure doesn't physically touch the
-   * next section's borderTop hairline below. Without that buffer, photo
-   * pixels and hairline pixels coincide at the same y. right: -gutter/2
-   * pushes the silhouette toward the viewport's right edge. */
+  /* Photo wrapper bottom-aligned so the silhouette meets the next
+   * section's hairline. The source PNG's opaque pixels already reach the
+   * canvas bottom, so bottom: 0 puts the figure on the rule rather than
+   * leaving a gap under the jacket. right: -gutter/2 pushes the silhouette
+   * toward the viewport's right edge. */
   .exp-portrait-photo {
     position: absolute;
-    bottom: var(--space-4);
+    bottom: 0;
     right: calc(-1 * var(--container-gutter) / 2);
     width: 100%;
     max-width: 800px;
@@ -734,5 +734,173 @@ body {
 @media (min-width: 1024px) {
   .exp-blueprint-desktop {
     display: inline;
+  }
+}
+
+/* ============================================================================
+ * Competency triggers — the EXP.01 grid.
+ *
+ * Below lg the title reserves two lines so one wrapping label cannot make
+ * its cell taller than the others. From lg up the type is held to a size
+ * that keeps the longest label ("AI-Augmented Engineering") on one line
+ * inside a third of the container.
+ * ========================================================================== */
+.competency-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding-block: var(--space-5);
+  border: 0;
+  border-top: var(--stroke-hairline) solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.competency-title {
+  min-height: 2.6em;
+}
+.competency-read {
+  color: var(--color-text-muted);
+}
+.competency-trigger:hover .competency-read,
+.competency-trigger:focus-visible .competency-read {
+  color: var(--color-accent);
+}
+@media (min-width: 1024px) {
+  .competency-title {
+    /* 20px (type-h3) overflows a third of the container at 1024. The clamp
+     * stays on the display face and reaches type-h3 once the column can
+     * hold the longest label. */
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.25;
+    min-height: 0;
+    white-space: nowrap;
+  }
+}
+
+/* ============================================================================
+ * Dialog — mobile sheet, desktop centered panel. No shadow.
+ * Entrance is omitted under prefers-reduced-motion.
+ * ========================================================================== */
+.dialog-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: rgba(10, 10, 10, 0.72);
+  cursor: pointer;
+}
+.dialog-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100dvh;
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+}
+.dialog-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: max(var(--space-5), env(safe-area-inset-top)) var(--space-5) var(--space-4);
+  border-bottom: var(--stroke-hairline) solid var(--color-border);
+}
+.dialog-close {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.dialog-panel-body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-6) var(--space-5);
+  overscroll-behavior: contain;
+}
+.dialog-panel-footer {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-4) var(--space-5) max(var(--space-4), env(safe-area-inset-bottom));
+  border-top: var(--stroke-hairline) solid var(--color-border);
+  background: var(--color-surface);
+}
+@media (min-width: 768px) {
+  .dialog-root {
+    align-items: center;
+    padding: var(--space-6);
+  }
+  .dialog-panel {
+    height: auto;
+    max-width: 40rem;
+    max-height: min(40rem, calc(100dvh - var(--space-8)));
+    border: var(--stroke-thin) solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-panel {
+    animation: dialog-in 200ms var(--ease-out-soft);
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ============================================================================
+ * Scroll-in reveal.
+ *
+ * View-timeline only, and only when motion is allowed. Browsers without
+ * animation-timeline leave the element at its authored opacity, so content
+ * is never hidden. The hero and other first sections do not carry .reveal.
+ * ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes reveal-in {
+      from {
+        opacity: 0;
+        transform: translateY(var(--space-2));
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .reveal {
+      animation-name: reveal-in;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      /* Finish while the section is still entering. A taller range keeps
+       * the type half-faded after the heading is already on screen. */
+      animation-range: entry 0% entry 12%;
+    }
   }
 }

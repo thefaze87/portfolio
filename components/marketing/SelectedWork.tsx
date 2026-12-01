@@ -31,7 +31,7 @@ const WORK = workData as WorkEntry[];
 
 export function SelectedWork() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{

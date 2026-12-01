@@ -17,14 +17,12 @@ import { EyebrowLabel } from '@/components/brand/EyebrowLabel';
  * but carry no recognition for a visitor scanning for five seconds, and a
  * trust bar that lists everything stops being a trust bar.
  *
- * Names must match the career record exactly. "LifeSurge" was written here as
- * one word while every other surface — career.json, the timeline, the résumé,
- * the Person entity's `worksFor` — says "Life Surge". A visitor comparing the
- * homepage to the résumé would have found two spellings of the current
- * employer.
+ * Names must match the career record exactly. The current employer is
+ * Oxlos, Inc. (Life Surge) — the same string career.json, the timeline, and
+ * the Person entity's `worksFor` use.
  */
 const TRUST_ORGS = [
-  'Life Surge',
+  'Oxlos, Inc. (Life Surge)',
   'Ramsey Solutions',
   "Johns Hopkins All Children's Hospital",
   'Publix',
@@ -33,7 +31,7 @@ const TRUST_ORGS = [
 
 export function TrustBar() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{

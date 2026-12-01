@@ -9,6 +9,7 @@ import { buildMetadata } from '@/lib/seo';
 import { faqSchema, jsonLd, servicesSchema } from '@/lib/schema';
 import { CONSULTING_INQUIRY } from '@/lib/email';
 import servicesData from '@/content/consulting/services.json';
+import { CONSULTING_PAGES } from '@/lib/service-area';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Consulting',
@@ -27,8 +28,9 @@ export const metadata: Metadata = buildMetadata({
  * named paths. Each path owns its own language — the advisory path can say
  * "system boundaries", the automation path never has to.
  *
- * Vertical landing pages (/consulting/restaurants, /consulting/trades, …) are
- * deliberately NOT built yet. This page is their eventual hub.
+ * Service pages live at /consulting/architecture, /consulting/ai-automation,
+ * /consulting/accessibility, and /consulting/tampa-bay. Vertical pages
+ * (/consulting/restaurants, /consulting/trades, …) are deliberately not built.
  *
  * Server Component.
  */
@@ -393,6 +395,46 @@ export default function ConsultingPage() {
             </div>
           ))}
         </dl>
+
+        <div style={{ marginTop: 'var(--space-8)' }}>
+          <span className="type-mono-label" style={{ color: 'var(--color-text-muted)' }}>
+            Specific paths
+          </span>
+          <ul
+            style={{
+              listStyle: 'none',
+              margin: 0,
+              padding: 0,
+              marginTop: 'var(--space-4)',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            {CONSULTING_PAGES.map((page) => (
+              <li
+                key={page.href}
+                style={{
+                  paddingBlock: 'var(--space-4)',
+                  borderTop: 'var(--stroke-hairline) solid var(--color-border)',
+                }}
+              >
+                <Link href={page.href} className="cta-text type-body">
+                  {page.label} →
+                </Link>
+                <span
+                  className="type-body-sm"
+                  style={{
+                    display: 'block',
+                    marginTop: 'var(--space-1)',
+                    color: 'var(--color-text-muted)',
+                  }}
+                >
+                  {page.description}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       {/* CONS.06 — CTA */}

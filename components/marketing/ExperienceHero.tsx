@@ -38,11 +38,11 @@ export function ExperienceHero() {
         <div className="exp-hero-content">
           <SectionLabel>EXP.00</SectionLabel>
 
-          <h1 className="type-display-lg" style={{ marginTop: 'var(--space-5)', maxWidth: '18ch' }}>
+          <h1 className="type-display-lg" style={{ marginTop: 'var(--space-5)' }}>
             20+ years designing software, systems, and digital products.
           </h1>
 
-          <div style={{ marginTop: 'var(--space-6)', maxWidth: '62ch' }}>
+          <div style={{ marginTop: 'var(--space-6)' }}>
             <p className="type-body-lg" style={{ color: 'var(--color-text)' }}>
               I work where architecture, engineering leadership, and AI strategy meet — designing
               integrations and interfaces that stay clear as systems grow.

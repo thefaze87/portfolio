@@ -3,7 +3,7 @@ import { SectionHeader } from '@/components/layout/SectionHeader';
 import { getCredentials } from '@/lib/mdx';
 
 /**
- * ExperienceCredentials — EXP.03. Education and certifications.
+ * ExperienceCredentials — EXP.04. Education and certifications.
  *
  * Content parity with the published résumé: until this shipped, the downloadable
  * PDF stated qualifications the site itself never did, so a visitor comparing
@@ -14,7 +14,7 @@ import { getCredentials } from '@/lib/mdx';
  * Four certifications and two degrees in a card grid would give six boxes the
  * visual weight of six case studies. These are supporting facts — they belong
  * in the same quiet two-column row treatment the career timeline and the
- * closing links already use. Nothing here should compete with EXP.02.
+ * closing links already use. Nothing here should compete with EXP.03.
  *
  * The same data feeds `alumniOf` and `hasCredential` on the Person entity
  * (lib/schema.ts). Both read content/experience/credentials.json, so the page
@@ -98,7 +98,7 @@ export function ExperienceCredentials() {
     <Section labelledBy="experience-credentials">
       <SectionHeader
         id="experience-credentials"
-        label="EXP.03"
+        label="EXP.04"
         title="Education and certifications."
         titleMaxCh={24}
         leadMaxCh={58}

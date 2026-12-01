@@ -133,7 +133,7 @@ export type Credentials = z.infer<typeof credentialsSchema>;
  * The /projects listing is authored as JSON rather than derived from the MDX
  * collection, because not every project has (or should have) a full case
  * study. Opsly is mid-architecture; TrustLaunch is still being defined;
- * LIFE SURGE work is partly confidential. Each still deserves an honest card.
+ * Oxlos (Life Surge) work is partly confidential. Each still deserves an honest card.
  *
  * `caseStudy` links a card to an MDX file in content/projects/ when one
  * exists. Absent, the card renders without a CTA rather than linking nowhere —

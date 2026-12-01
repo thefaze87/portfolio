@@ -1,8 +1,9 @@
 import { SectionLabel } from '@/components/brand/SectionLabel';
+import { TalkPrompt } from '@/components/marketing/TalkPrompt';
 import careerData from '@/content/experience/career.json';
 
 /**
- * ExperienceCareer — EXP.02. Portfolio-style case studies, one per role. Each
+ * ExperienceCareer — EXP.03. Portfolio-style case studies, one per role. Each
  * entry renders: dates + org + role header (left), then a summary paragraph,
  * a KEY OUTCOMES list, and a TECH stack chip row (right). The first entry
  * is the current role and carries the orange active accent.
@@ -19,6 +20,7 @@ interface CareerEntry {
   org: string;
   role: string;
   dates: string;
+  location?: string;
   summary: string;
   outcomes: string[];
   tech: string[];
@@ -42,7 +44,7 @@ const { roles: CAREER, parallel: PARALLEL } = careerData as CareerData;
 
 export function ExperienceCareer() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{
@@ -52,7 +54,7 @@ export function ExperienceCareer() {
           borderTop: 'var(--stroke-hairline) solid var(--color-border)',
         }}
       >
-        <SectionLabel>EXP.02</SectionLabel>
+        <SectionLabel>EXP.03</SectionLabel>
 
         <h2 className="type-display-md" style={{ marginTop: 'var(--space-5)', maxWidth: '24ch' }}>
           The career, as case studies.
@@ -108,6 +110,14 @@ export function ExperienceCareer() {
                     >
                       {entry.role}
                     </p>
+                    {entry.location && (
+                      <p
+                        className="type-body-sm"
+                        style={{ marginTop: 'var(--space-2)', color: 'var(--color-text-dim)' }}
+                      >
+                        {entry.location}
+                      </p>
+                    )}
                   </header>
 
                   {/* Body column — summary, outcomes, tech */}
@@ -231,6 +241,8 @@ export function ExperienceCareer() {
                         Read the case study →
                       </a>
                     )}
+
+                    {active && <TalkPrompt>If the current work is the kind you need, </TalkPrompt>}
                   </div>
                 </article>
               </li>

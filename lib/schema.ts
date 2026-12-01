@@ -9,6 +9,7 @@ import {
 } from '@/lib/nav';
 import { EMAIL } from '@/lib/email';
 import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from '@/lib/seo';
+import { SERVICE_COUNTRY, SERVICE_LOCALITIES, SERVICE_STATE } from '@/lib/service-area';
 import { getCredentials } from '@/lib/mdx';
 import careerData from '@/content/experience/career.json';
 import servicesData from '@/content/consulting/services.json';
@@ -115,6 +116,8 @@ const KNOWS_ABOUT = [
   'AI Strategy',
   'Workflow Automation',
   'Web Accessibility',
+  'WCAG 2.2',
+  'React Native',
   // Technologies
   'React',
   'Vue.js',
@@ -290,6 +293,43 @@ export function personSchema() {
  * is `publisher` on each SoftwareApplication pointing back here, plus the
  * /products collection declaring itself `about` this node.
  */
+/**
+ * Places the practice serves. The United States stays first so a Florida
+ * list cannot be read as the whole of the work. Cities are the Tampa Bay
+ * service area, named once and shared with the consulting pages.
+ */
+function areasServed() {
+  return [
+    { '@type': 'Country', name: SERVICE_COUNTRY },
+    { '@type': 'State', name: SERVICE_STATE },
+    ...SERVICE_LOCALITIES.map((name) => ({
+      '@type': 'City',
+      name,
+      containedInPlace: { '@type': 'State', name: SERVICE_STATE },
+    })),
+  ];
+}
+
+/**
+ * Service node for a dedicated consulting URL.
+ *
+ * Distinct from the two offers on /consulting. Those describe the catalog.
+ * This describes one page a person can land on from search, with the same
+ * provider and the same service area.
+ */
+export function localServiceSchema(service: { name: string; description: string; path: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': absoluteUrl(`${service.path}#service`),
+    name: service.name,
+    description: service.description,
+    url: absoluteUrl(service.path),
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: areasServed(),
+  };
+}
+
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
@@ -316,7 +356,7 @@ export function organizationSchema() {
       addressRegion: SITE_LOCATION.split(',')[1]?.trim(),
       addressCountry: 'US',
     },
-    areaServed: { '@type': 'Country', name: 'United States' },
+    areaServed: areasServed(),
     knowsAbout: [...KNOWS_ABOUT],
     // The Organization → Contact edge. Uses the consulting alias rather than
     // the general one: a crawler surfacing this is answering a commercial
@@ -421,7 +461,7 @@ export function servicesSchema(
     name: path.title,
     description: path.audience,
     provider: { '@id': ORGANIZATION_ID },
-    areaServed: { '@type': 'Country', name: 'United States' },
+    areaServed: areasServed(),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: path.title,

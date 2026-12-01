@@ -42,7 +42,7 @@ const { roles: TIMELINE, parallel: PARALLEL } = timelineData as TimelineData;
 
 export function ExperienceTimeline() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{

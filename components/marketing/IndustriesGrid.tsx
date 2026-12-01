@@ -52,7 +52,7 @@ const CORE_STACK = [
 
 export function IndustriesGrid() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{

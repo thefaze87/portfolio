@@ -35,7 +35,7 @@ import { LINKEDIN_HREF, RESUME } from '@/lib/nav';
 
 export function ExperienceMore() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{

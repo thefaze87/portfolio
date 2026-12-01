@@ -154,7 +154,7 @@ export default async function ProductPage({ params }: PageProps) {
       {(product.stack.length > 0 || product.markets.length > 0) && (
         <Section labelledBy="product-stack">
           <h2 id="product-stack" className="type-h2">
-            Built with
+            {product.stack.length > 0 ? 'Built with' : 'Who it serves'}
           </h2>
           {product.stack.length > 0 && (
             <ul
@@ -176,15 +176,17 @@ export default async function ProductPage({ params }: PageProps) {
           )}
 
           {product.markets.length > 0 && (
-            <div style={{ marginTop: 'var(--space-8)' }}>
-              <SectionLabel>Who it serves</SectionLabel>
+            <div
+              style={{ marginTop: product.stack.length > 0 ? 'var(--space-8)' : 'var(--space-6)' }}
+            >
+              {product.stack.length > 0 && <SectionLabel>Who it serves</SectionLabel>}
               <ul
                 className="flex flex-wrap"
                 style={{
                   listStyle: 'none',
                   margin: 0,
                   padding: 0,
-                  marginTop: 'var(--space-5)',
+                  marginTop: product.stack.length > 0 ? 'var(--space-5)' : 0,
                   gap: 'var(--space-2) var(--space-3)',
                 }}
               >

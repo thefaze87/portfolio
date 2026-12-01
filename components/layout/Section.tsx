@@ -42,6 +42,7 @@ export function Section({
     <section id={id} aria-labelledby={labelledBy} className={cn(className)}>
       <Container wide={wide}>
         <div
+          className={divider ? 'reveal' : undefined}
           style={{
             paddingBlock: 'var(--section-py)',
             borderTop: divider ? 'var(--stroke-hairline) solid var(--color-border)' : undefined,

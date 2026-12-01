@@ -17,6 +17,8 @@ import { IndustriesGrid } from '@/components/marketing/IndustriesGrid';
 import { ExperienceMore } from '@/components/marketing/ExperienceMore';
 import { ExperienceHero } from '@/components/marketing/ExperienceHero';
 import { ExperienceCompetencies } from '@/components/marketing/ExperienceCompetencies';
+import { CompetencyArticle } from '@/components/marketing/CompetencyArticle';
+import competenciesData from '@/content/experience/competencies.json';
 import { ExperienceCareer } from '@/components/marketing/ExperienceCareer';
 import { ExperienceCredentials } from '@/components/marketing/ExperienceCredentials';
 import { ExperiencePrinciples } from '@/components/marketing/ExperiencePrinciples';
@@ -1197,12 +1199,35 @@ export default async function StyleguidePage({ searchParams }: StyleguidePagePro
             }}
           >
             The portfolio sections of the standalone <code>/experience</code> route: EXP.00 hero
-            (page h1), EXP.01 competency strip, EXP.01 career-as-case-studies (summary + outcomes +
-            tech per role), ARCH.02 architecture principles, WORK.01 selected work, EXP.04
-            recommendations, EXP.05 links. Career content comes from{' '}
+            (page h1), EXP.01 competencies (each cell opens a dialog), EXP.02 progression, EXP.03
+            career-as-case-studies, EXP.04 credentials, ARCH.02 architecture principles, WORK.01
+            selected work, and EXP.06 links. The dialog is a full-height sheet on a phone and a
+            centered panel from 768px up. Focus moves in, Escape and the close icon return it,
+            and the background is inert. Career content comes from{' '}
             <code>content/experience/career.json</code>; Selected Work from{' '}
             <code>content/experience/work.json</code>.
           </p>
+
+          <div
+            style={{
+              maxWidth: '40rem',
+              marginBottom: 'var(--space-6)',
+              background: 'var(--color-surface)',
+              border: 'var(--stroke-thin) solid var(--color-border)',
+              borderRadius: 'var(--radius-sm)',
+              padding: 'var(--space-6)',
+            }}
+          >
+            <span className="type-mono-label" style={{ color: 'var(--color-text-muted)' }}>
+              Dialog panel · 01
+            </span>
+            <h3 className="type-h2" style={{ marginTop: 'var(--space-2)' }}>
+              {competenciesData.items[0]?.title}
+            </h3>
+            <div style={{ marginTop: 'var(--space-6)' }}>
+              {competenciesData.items[0] && <CompetencyArticle item={competenciesData.items[0]} />}
+            </div>
+          </div>
 
           {[
             <ExperienceHero key="hero" />,

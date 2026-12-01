@@ -73,17 +73,17 @@
     },
     {
       "id": "life-surge-platform",
-      "title": "LIFE SURGE Platform Systems",
+      "title": "Oxlos Platform Systems",
       "positioning": "Enterprise Solutions Architecture",
-      "status": "Current · LIFE SURGE",
-      "summary": "Solutions architecture across education, events, registration, payments, and internal platforms — setting system boundaries, integration patterns, API contracts, and AI strategy across multiple engineering teams alongside executive stakeholders.",
-      "role": "Solutions Architect",
-      "stack": [".NET", "React", "Vue", "Azure", "APIs", "AI Systems", "System Design"],
+      "status": "Current · Oxlos, Inc. (Life Surge)",
+      "summary": "Solutions architecture at Oxlos, Inc. (Life Surge) across education, events, registration, payments, and internal platforms — system boundaries, API contracts, accessibility, and the integrations those systems were missing.",
+      "role": "Solutions Architect and Sr. Full Stack Engineer",
+      "stack": [".NET", "React", "Vue", "TypeScript", "Azure", "REST APIs", "WCAG 2.2"],
       "highlights": [
-        "System boundaries and ownership models across platforms",
-        "API contracts and integration architecture",
-        "Event landing page and registration architecture",
-        "Accessibility architecture across public-facing surfaces"
+        "BridgePoint CRM across ERP, billing, payments, and identity",
+        "Event and landing-page updates automated, manual effort down by up to 70%",
+        "WCAG 2.2 compliance from 60% to 94–100%",
+        "API contracts modernizing legacy .NET applications"
       ],
       "confidential": true,
       "cta": null

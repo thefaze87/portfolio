@@ -10,6 +10,7 @@ import {
   SITE_URL,
 } from '@/lib/nav';
 import { SITE_NAME, SITE_TAGLINE, absoluteUrl } from '@/lib/seo';
+import { CONSULTING_PAGES, SERVICE_LOCALITIES, SERVICE_REGION } from '@/lib/service-area';
 import careerData from '@/content/experience/career.json';
 
 /**
@@ -74,7 +75,10 @@ export function GET(): Response {
     `${SITE_NAME} is a solutions architect and engineering leader with 20+ years designing`,
     `enterprise systems across healthcare, retail, e-commerce, media, education, finance, and`,
     `event technology. Work spans architecture, AI strategy, platform modernization, systems`,
-    `integration, and technical leadership.`,
+    `integration, accessibility (WCAG 2.2), and technical leadership.`,
+    '',
+    `Based in ${SITE_LOCATION}. On-site across ${SERVICE_REGION}: ${SERVICE_LOCALITIES.join(', ')}.`,
+    `Engagements also run remotely across the United States.`,
     '',
     `- Canonical site: ${SITE_URL}`,
     `- Roles: ${SITE_ROLE}`,
@@ -151,6 +155,9 @@ export function GET(): Response {
       '   systems integration, custom internal tools.',
       '',
       `Details: ${absoluteUrl('/consulting')}`,
+      ...CONSULTING_PAGES.map(
+        (page) => `- ${page.label}: ${absoluteUrl(page.href)} — ${page.description}`,
+      ),
       `Enquiries: ${absoluteUrl('/contact')}`,
     ]),
 
@@ -167,7 +174,8 @@ export function GET(): Response {
       `- Writing: ${absoluteUrl('/writing')}`,
       `- Consulting: ${absoluteUrl('/consulting')}`,
       `- Contact: ${absoluteUrl('/contact')}`,
-      `- Sitemap: ${absoluteUrl('/sitemap.xml')}`,
+      `- Sitemap (for people): ${absoluteUrl('/sitemap')}`,
+      `- Sitemap (XML): ${absoluteUrl('/sitemap.xml')}`,
     ]),
   ]
     .join('\n')

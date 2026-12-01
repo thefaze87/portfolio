@@ -1,71 +1,36 @@
+import { Section } from '@/components/layout/Section';
+import { SectionHeader } from '@/components/layout/SectionHeader';
+import { CompetencyGrid } from '@/components/marketing/CompetencyGrid';
+import type { Competency } from '@/components/marketing/CompetencyArticle';
+import competenciesData from '@/content/experience/competencies.json';
+
 /**
- * ExperienceCompetencies — the strip directly below the hero. Six
- * competency labels (not numeric metrics) as a typographic credibility
- * row before the case studies begin. No section label, no headline —
- * intentionally minimal so it reads as a transition between the
- * positioning hero and the substantive timeline below.
+ * ExperienceCompetencies — EXP.01. The strip under the hero.
  *
- * Layout: 3 columns at desktop (→ 2 sm → 1 mobile). Each item is mono
- * index + competency label, hairline-ruled at the top, echoing the
- * home IndustriesGrid pattern.
+ * Six practices, three columns from the lg breakpoint up, each label held
+ * to one line. A heading names the section. Each cell opens a dialog; the
+ * grid itself is not a second accent on the page.
  *
- * Server Component.
+ * Server Component. Interactivity lives in CompetencyGrid.
  */
 
-const COMPETENCIES: readonly string[] = [
-  '20+ Years Experience',
-  'Enterprise Systems',
-  'Frontend Leadership',
-  'AI-Augmented Engineering',
-  'Platform Architecture',
-  'Business Outcomes',
-];
+const ITEMS = competenciesData.items as readonly Competency[];
 
 export function ExperienceCompetencies() {
   return (
-    <section>
-      <div
-        className="mx-auto"
-        style={{
-          maxWidth: 'var(--container-default)',
-          paddingInline: 'var(--container-gutter)',
-          paddingBlock: 'var(--section-py)',
-          borderTop: 'var(--stroke-hairline) solid var(--color-border)',
-        }}
-      >
-        <ul
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-          style={{
-            listStyle: 'none',
-            margin: 0,
-            padding: 0,
-            columnGap: 'var(--space-7)',
-          }}
-        >
-          {COMPETENCIES.map((label, i) => (
-            <li
-              key={label}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--space-3)',
-                borderTop: 'var(--stroke-hairline) solid var(--color-border)',
-                paddingBlock: 'var(--space-5)',
-              }}
-            >
-              <span
-                className="type-mono-label nums-tabular"
-                style={{ color: 'var(--color-text-muted)' }}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span className="type-h1" style={{ color: 'var(--color-text)' }}>
-                {label}
-              </span>
-            </li>
-          ))}
-        </ul>
+    <Section labelledBy="experience-competencies">
+      <SectionHeader
+        id="experience-competencies"
+        label="EXP.01"
+        title="Where the work concentrates."
+        titleMaxCh={26}
+        leadMaxCh={62}
+        lead="Six practices. Open any one for what it covers, how an engagement uses it, and the proof already on the record."
+      />
+
+      <div style={{ marginTop: 'var(--space-8)' }}>
+        <CompetencyGrid items={ITEMS} />
       </div>
-    </section>
+    </Section>
   );
 }

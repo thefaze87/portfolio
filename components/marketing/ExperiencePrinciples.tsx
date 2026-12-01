@@ -21,7 +21,7 @@ const PRINCIPLES: readonly string[] = [
 
 export function ExperiencePrinciples() {
   return (
-    <section>
+    <section className="reveal">
       <div
         className="mx-auto"
         style={{

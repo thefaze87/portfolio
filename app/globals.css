@@ -126,6 +126,10 @@ body {
     border: var(--stroke-thin) solid var(--color-border-strong);
     border-radius: var(--radius-xs);
     transition: border-color 150ms var(--ease-out-soft);
+    /* Tailwind preflight sets `appearance: button`. Safari then ignores
+     * `cursor` and keeps the arrow. `none` lets the hand show. */
+    appearance: none;
+    cursor: pointer;
   }
   .cta-ghost:hover {
     border-color: var(--color-accent);
@@ -201,6 +205,8 @@ body {
     border: var(--stroke-thin) solid transparent;
     border-radius: var(--radius-xs);
     transition: background-color 150ms var(--ease-out-soft);
+    appearance: none;
+    cursor: pointer;
   }
   .cta-primary:hover {
     background: var(--color-accent-hover);
@@ -524,7 +530,7 @@ body {
   padding-bottom: 0;
 }
 .exp-hero-content {
-  max-width: 640px;
+  min-width: 0;
 }
 .exp-hero-portrait {
   margin-top: var(--space-5);
@@ -535,22 +541,25 @@ body {
 @media (min-width: 1024px) {
   .exp-hero {
     display: grid;
-    /* Portrait column: clamp(500, 55%, 800). 55% is the sweet spot — the
-     * content column gets ~480px (1440 viewport), enough for the
-     * type-display-lg headline to read in 3-4 lines instead of the
-     * 5-6 single-word lines that a 65% photo column forced. The portrait
-     * is a touch smaller than the prior 65% setting, but balance reads
-     * better than a marginally bigger figure beside choppy text.
-     * Row: minmax(460, auto) — close to the contained image's natural
-     * height at this column width, minimizing the letterbox above. */
-    grid-template-columns: minmax(0, 1fr) clamp(500px, 55%, 800px);
+    /* Copy is the wider column so the headline wraps in three or four
+     * lines and finishes above the rule. A 55% portrait left 64px type
+     * inside ~480px, and the last line sat on the section rule. */
+    grid-template-columns: minmax(0, 1.2fr) clamp(440px, 42%, 620px);
     grid-template-rows: minmax(460px, auto);
-    column-gap: var(--space-5);
+    column-gap: var(--space-7);
     padding-top: var(--space-10);
     padding-bottom: 0;
   }
   .exp-hero-content {
     align-self: start;
+    /* Floor under the copy. The shorter block also leaves air of its own
+     * when the portrait is taller than the text. */
+    padding-bottom: var(--space-9);
+  }
+  .exp-hero-title {
+    font-size: var(--text-display-md);
+    line-height: var(--text-display-md--line-height);
+    letter-spacing: -0.015em;
   }
   .exp-hero-portrait {
     margin: 0;
@@ -697,14 +706,14 @@ body {
     right: var(--space-5);
     margin: 0;
   }
-  /* Photo wrapper bottom-aligned at the hero with a small 16px buffer
-   * (bottom: var(--space-4)) so the figure doesn't physically touch the
-   * next section's borderTop hairline below. Without that buffer, photo
-   * pixels and hairline pixels coincide at the same y. right: -gutter/2
-   * pushes the silhouette toward the viewport's right edge. */
+  /* Photo wrapper bottom-aligned so the silhouette meets the next
+   * section's hairline. The source PNG's opaque pixels already reach the
+   * canvas bottom, so bottom: 0 puts the figure on the rule rather than
+   * leaving a gap under the jacket. right: -gutter/2 pushes the silhouette
+   * toward the viewport's right edge. */
   .exp-portrait-photo {
     position: absolute;
-    bottom: var(--space-4);
+    bottom: 0;
     right: calc(-1 * var(--container-gutter) / 2);
     width: 100%;
     max-width: 800px;
@@ -734,5 +743,257 @@ body {
 @media (min-width: 1024px) {
   .exp-blueprint-desktop {
     display: inline;
+  }
+}
+
+/* ============================================================================
+ * Competency triggers — the EXP.01 grid.
+ *
+ * Below lg the title reserves two lines so one wrapping label cannot make
+ * its cell taller than the others. From lg up the type is held to a size
+ * that keeps the longest label ("AI-Augmented Engineering") on one line
+ * inside a third of the container.
+ * ========================================================================== */
+.competency-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding-block: var(--space-5);
+  border: 0;
+  border-top: var(--stroke-hairline) solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 150ms var(--ease-out-soft);
+}
+.competency-title {
+  min-height: 2.6em;
+}
+.competency-read {
+  color: var(--color-text-muted);
+}
+.competency-trigger:hover .competency-read,
+.competency-trigger:focus-visible .competency-read {
+  color: var(--color-accent);
+}
+.competency-trigger:hover,
+.competency-trigger:focus-visible {
+  border-top-color: var(--color-border-strong);
+}
+@media (min-width: 1024px) {
+  .competency-title {
+    /* 20px (type-h3) overflows a third of the container at 1024. The clamp
+     * stays on the display face and reaches type-h3 once the column can
+     * hold the longest label. */
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.25;
+    min-height: 0;
+    white-space: nowrap;
+  }
+}
+
+/* ============================================================================
+ * Dialog — mobile sheet, desktop centered panel. No shadow.
+ *
+ * Motion is entrance and exit, and only when motion is allowed. Fill mode
+ * is `backwards` on the way in so a transform does not stay on the panel
+ * and shift hit testing. The exit holds its end state until unmount.
+ * ========================================================================== */
+.dialog-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: rgba(10, 10, 10, 0.72);
+  appearance: none;
+  cursor: pointer;
+}
+.dialog-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100dvh;
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+}
+.dialog-panel-header {
+  position: relative;
+  flex-shrink: 0;
+  padding: max(var(--space-5), env(safe-area-inset-top))
+    calc(44px + var(--space-5) + var(--space-4)) var(--space-5) var(--space-5);
+  border-bottom: var(--stroke-hairline) solid var(--color-border);
+  background: var(--color-surface);
+}
+.dialog-panel-heading {
+  min-width: 0;
+}
+.dialog-close {
+  position: absolute;
+  z-index: 1;
+  top: max(var(--space-5), env(safe-area-inset-top));
+  right: max(var(--space-4), env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--color-text-muted);
+  /* Native button appearance keeps the arrow cursor in Safari. */
+  appearance: none;
+  cursor: pointer;
+}
+.dialog-close:hover {
+  color: var(--color-text);
+}
+.dialog-panel-body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-6) var(--space-5);
+  overscroll-behavior: contain;
+}
+.dialog-record {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: var(--stroke-hairline) solid var(--color-border);
+}
+.dialog-panel-footer {
+  flex-shrink: 0;
+  padding: var(--space-4) var(--space-5) max(var(--space-5), env(safe-area-inset-bottom));
+  border-top: var(--stroke-hairline) solid var(--color-border);
+  background: var(--color-surface);
+}
+@media (min-width: 768px) {
+  .dialog-root {
+    align-items: center;
+    padding: var(--space-8);
+  }
+  .dialog-panel {
+    height: auto;
+    width: min(40rem, 100%);
+    max-height: calc(100dvh - var(--space-10));
+    border: var(--stroke-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+  }
+  .dialog-panel-header,
+  .dialog-panel-body,
+  .dialog-panel-footer {
+    padding-inline: var(--space-7);
+  }
+  .dialog-panel-header {
+    padding-right: calc(44px + var(--space-7) + var(--space-4));
+  }
+  .dialog-close {
+    top: var(--space-5);
+    right: var(--space-5);
+  }
+  .dialog-panel-body {
+    padding-block: var(--space-6);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-backdrop {
+    animation: dialog-fade 200ms var(--ease-out-soft) backwards;
+  }
+  .dialog-panel {
+    animation: dialog-rise 280ms var(--ease-out-soft) backwards;
+  }
+  .dialog-root[data-state='closing'] .dialog-backdrop {
+    animation: dialog-fade 180ms var(--ease-out-soft) reverse forwards;
+  }
+  .dialog-root[data-state='closing'] .dialog-panel {
+    animation: dialog-rise 200ms var(--ease-out-soft) reverse forwards;
+  }
+  @keyframes dialog-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes dialog-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-3));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* The hero copy settles. Opacity stays at 1 so the headline remains the
+   * LCP paint; only position moves, and transform does not shift layout. */
+  .exp-hero-content {
+    animation: hero-rise 900ms var(--ease-out-soft) backwards;
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(var(--space-6));
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .dialog-panel {
+    animation-name: dialog-sheet;
+    animation-duration: 340ms;
+  }
+  .dialog-root[data-state='closing'] .dialog-panel {
+    animation-name: dialog-sheet;
+    animation-duration: 240ms;
+  }
+  @keyframes dialog-sheet {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ============================================================================
+ * Scroll-in reveal.
+ *
+ * Armed by RevealObserver once a band is below the fold. Browsers without
+ * that script, and anyone who prefers reduced motion, see the content
+ * immediately — nothing starts at opacity 0 in the stylesheet itself.
+ * The hero and other first sections do not carry .reveal.
+ * ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.reveal-arm {
+    opacity: 0;
+    transform: translateY(var(--space-5));
+    transition:
+      opacity 700ms var(--ease-out-soft),
+      transform 700ms var(--ease-out-soft);
+  }
+  .reveal.reveal-arm.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

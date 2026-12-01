@@ -4,6 +4,7 @@ import { Section } from '@/components/layout/Section';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { SectionLabel } from '@/components/brand/SectionLabel';
 import { Button } from '@/components/ui/Button';
+import { TalkPrompt } from '@/components/marketing/TalkPrompt';
 import { Card } from '@/components/ui/Card';
 import { buildMetadata, absoluteUrl } from '@/lib/seo';
 import { collectionPageSchema, jsonLd } from '@/lib/schema';
@@ -485,6 +486,9 @@ export default function ProjectsPage() {
           {featured.map((project) => (
             <FeaturedProject key={project.id} project={project} />
           ))}
+        </div>
+        <div style={{ marginTop: 'var(--space-7)' }}>
+          <TalkPrompt>If one of these is close to the problem you have, </TalkPrompt>
         </div>
       </Section>
 

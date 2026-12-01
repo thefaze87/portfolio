@@ -36,6 +36,44 @@
       "links": []
     },
     {
+      "id": "thruwatch",
+      "name": "ThruWatch",
+      "tagline": "Uptime does not guarantee leads",
+      "category": "Lead-path monitoring",
+      "status": "Launching",
+      "summary": "A private beta that watches the path from a form submission to a lead a business actually receives — forms, notification email, conversion tags, SSL, domain expiry, and email authentication. Not a finished commercial product.",
+      "stack": [],
+      "highlights": [
+        "Form availability and test submission",
+        "Notification email delivery",
+        "Conversion tags on the thank-you step",
+        "SSL, domain expiry, and SPF, DKIM, DMARC",
+        "Failure evidence: screenshot, timings, and the step that failed"
+      ],
+      "markets": [
+        "Digital agencies",
+        "Web development teams",
+        "SEO and PPC teams",
+        "Lead generation teams"
+      ],
+      "buildState": {
+        "built": [
+          "Form availability and test submission checks",
+          "Notification email delivery verification",
+          "Conversion tag checks for GA4, Tag Manager, Meta, and Google Ads",
+          "SSL, domain expiry, and SPF, DKIM, and DMARC checks",
+          "Failure evidence with a screenshot, timings, and the failed step"
+        ],
+        "inDevelopment": ["Private beta with founding agencies"],
+        "roadmap": ["Availability beyond the founding beta"]
+      },
+      "timeline": [
+        { "date": "2026", "event": "Private beta opened for founding agencies" },
+        { "date": "Next", "event": "Availability beyond the founding beta" }
+      ],
+      "links": [{ "label": "thruwatch.com", "href": "https://thruwatch.com" }]
+    },
+    {
       "id": "project-atlas",
       "name": "Project Atlas",
       "tagline": "The next product is already in motion.",

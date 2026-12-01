@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Section } from '@/components/layout/Section';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { Button } from '@/components/ui/Button';
+import { TalkPrompt } from '@/components/marketing/TalkPrompt';
 import { Card } from '@/components/ui/Card';
 import { buildMetadata } from '@/lib/seo';
 import { faqSchema, jsonLd, profilePageSchema } from '@/lib/schema';
@@ -167,9 +168,9 @@ export default function AboutPage() {
               </p>
               <p className="type-body-lg" style={{ color: 'var(--color-text-muted)' }}>
                 More recently the work moved toward integration and strategy: enterprise financial
-                and aviation data platforms at Roghnu, and now enterprise solutions architecture at
-                Life Surge — setting system boundaries, integration patterns, and AI strategy across
-                multiple engineering teams, working directly with executive stakeholders.
+                and aviation data platforms at Roghnu, and now solution architecture and hands-on
+                engineering at Oxlos, Inc. (Life Surge) in Palmetto — system boundaries, integration
+                patterns, accessibility, and AI strategy across the business.
               </p>
               <p className="type-body-lg" style={{ color: 'var(--color-text)' }}>
                 The independent practice never stopped — Mark Fasel, LLC has run alongside the
@@ -277,6 +278,9 @@ export default function AboutPage() {
             </Card>
           ))}
         </ul>
+        <div style={{ marginTop: 'var(--space-7)' }}>
+          <TalkPrompt>If you want that judgment on a system you already have, </TalkPrompt>
+        </div>
       </Section>
 
       {/* ABOUT.04 — timeline preview. This section carries the /experience link

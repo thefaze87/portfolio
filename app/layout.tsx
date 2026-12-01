@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
+import { RevealObserver } from '@/components/layout/RevealObserver';
 import { Header } from '@/components/navigation/Header';
 import { Footer } from '@/components/navigation/Footer';
 import { jsonLd, organizationSchema, personSchema, webSiteSchema } from '@/lib/schema';
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <RevealObserver />
       </body>
 
       {/* Google Analytics 4 — mounted once, here, for every route.
